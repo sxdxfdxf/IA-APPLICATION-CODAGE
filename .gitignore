@@ -1,0 +1,11 @@
+.DS_Store
+build/
+DerivedData/
+*.xcodeproj
+App/Info.plist
+.build/
+.swiftpm/
+Payload/
+*.ipa
+*.log
+xcuserdata/

@@ -1,0 +1,109 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Generate Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+
+      - name: Core tests
+        run: |
+          cd AtelierCore
+          swift test > ../core-tests.log 2>&1 || { tail -60 ../core-tests.log; exit 1; }
+          grep -E "Executed [0-9]+ tests" ../core-tests.log | tail -1
+
+      - name: Build unsigned app for iPhone
+        run: |
+          xcodebuild -project AtelierIA.xcodeproj -scheme AtelierIA \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build-device.log 2>&1 || { grep -E "error:|error :" build-device.log | sort -u | head -80; tail -30 build-device.log; exit 1; }
+          tail -3 build-device.log
+
+      - name: Package IPA
+        run: |
+          APP="build/device/Build/Products/Release-iphoneos/AtelierIA.app"
+          test -d "$APP"
+          rm -rf Payload AtelierIA.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry AtelierIA.ipa Payload
+          ls -lh AtelierIA.ipa
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$APP/Info.plist"
+          lipo -info "$APP/AtelierIA"
+
+      - name: UI tests on simulator
+        id: uitests
+        run: |
+          rm -rf /tmp/atelier-shots && mkdir -p /tmp/atelier-shots
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | grep -v -E "SE|mini|Plus|Max|Air|16e|17e" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          if [ -z "$DEVICE" ]; then DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}"); fi
+          xcrun simctl list devices available | grep "$DEVICE"
+          xcodebuild test -project AtelierIA.xcodeproj -scheme AtelierIA \
+            -destination "id=$DEVICE" -derivedDataPath build/sim \
+            > uitests.log 2>&1 || { grep -E "error:|error :|failed|XCTAssert" uitests.log | sort -u | head -80; tail -40 uitests.log; exit 1; }
+          grep -E "Executed [0-9]+ tests|TEST SUCCEEDED" uitests.log | tail -3
+
+      - name: Publish results branch
+        if: always()
+        run: |
+          mkdir -p out/shots
+          cp -R /tmp/atelier-shots/. out/shots/ 2>/dev/null || true
+          for f in core-tests build-device uitests; do
+            if [ -f "$f.log" ]; then
+              grep -E "error:|error :|XCTAssert|failed|Executed [0-9]+ tests|BUILD|TEST " "$f.log" | sort -u | head -200 > "out/$f.summary.txt" || true
+              tail -150 "$f.log" > "out/$f.tail.txt"
+            fi
+          done
+          {
+            echo "sha=$GITHUB_SHA"
+            echo "run=$GITHUB_RUN_NUMBER"
+            echo "job_status=${{ job.status }}"
+            echo "uitests=${{ steps.uitests.outcome }}"
+            echo "ipa=$(ls -l AtelierIA.ipa 2>/dev/null | awk '{print $5}')"
+            xcodebuild -version | tr '\n' ' '
+          } > out/status.txt
+          cd out
+          git init -q
+          git checkout -q -b ci-results
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Results for $GITHUB_SHA (run $GITHUB_RUN_NUMBER)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
+
+      - name: Release
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          TAG="v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" AtelierIA.ipa \
+            --target "$GITHUB_SHA" \
+            --title "Atelier IA $TAG" \
+            --notes "IPA non signé d'Atelier IA (iOS 17+). À installer avec AltStore, Sideloadly, ESign ou TrollStore." \
+            --latest
