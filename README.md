@@ -37,7 +37,7 @@ Les applications créées sont des applications web autonomes (HTML, CSS, JavaSc
 
 ## Confidentialité
 
-Tes applications, tes discussions et ta clé API restent sur l'iPhone (la clé est dans le trousseau). Tes demandes ne sont envoyées qu'au service d'IA que tu as choisi.
+Tes applications, tes discussions et ta clé API restent sur l'iPhone (la clé est dans le trousseau, ou à défaut dans un fichier protégé de l'app quand la signature utilisée ne donne pas accès au trousseau). Tes demandes ne sont envoyées qu'au service d'IA que tu as choisi.
 
 ## Structure du dépôt
 
