@@ -52,6 +52,8 @@ final class AtelierUITests: XCTestCase {
         XCTAssertTrue(webView.waitForExistence(timeout: 60))
         XCTAssertTrue(webView.staticTexts["Focus"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.navigationBars["Focus"].waitForExistence(timeout: 10))
+        // The page is in the accessibility tree before its first frame is painted.
+        sleep(2)
         snap("05-apercu")
 
         // Conversation
