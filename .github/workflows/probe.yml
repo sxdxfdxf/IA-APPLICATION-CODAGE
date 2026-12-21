@@ -1,0 +1,16 @@
+name: Runner probe
+on:
+  push:
+    branches: [ci-probe]
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14, macos-15, macos-26, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - run: |
+          uname -a
+          if command -v xcodebuild >/dev/null; then xcodebuild -version; ls /Applications | grep -i xcode; fi
