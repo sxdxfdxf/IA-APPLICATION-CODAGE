@@ -72,8 +72,8 @@ final class AtelierUITests: XCTestCase {
         studioPrompt.typeText("Change la couleur principale")
         app.buttons["sendButton"].firstMatch.tap()
         // The new version is delivered and the studio returns to the preview.
+        sleep(6)
         XCTAssertTrue(webView.waitForExistence(timeout: 60))
-        sleep(2)
         snap("08-modification")
         tabs.buttons["Discussion"].tap()
         XCTAssertTrue(app.staticTexts["Version 2"].waitForExistence(timeout: 10))

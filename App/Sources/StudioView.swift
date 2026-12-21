@@ -34,7 +34,8 @@ private struct StudioContent: View {
     @State private var didChooseInitialTab = false
     @State private var draft = ""
     @State private var attachment: ImageAttachment?
-    @State private var html: String?
+    /// The version shown in the preview, loaded from disk once per version.
+    @State private var loaded: LoadedApp?
     @State private var codeDraft = ""
     @State private var isEditingCode = false
     @State private var jsErrors: [String] = []
@@ -48,6 +49,13 @@ private struct StudioContent: View {
     @State private var shareItem: ShareItem?
     @State private var copied = false
     @FocusState private var composerFocused: Bool
+
+    private struct LoadedApp: Equatable {
+        let versionID: UUID
+        let html: String
+    }
+
+    private var html: String? { loaded?.html }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -81,7 +89,11 @@ private struct StudioContent: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .task(id: project.currentVersionID) {
-            html = store.html(for: project.id)
+            if let versionID = project.currentVersionID, let document = store.html(for: project.id, version: versionID) {
+                loaded = LoadedApp(versionID: versionID, html: document)
+            } else {
+                loaded = nil
+            }
             if !isEditingCode { codeDraft = html ?? "" }
             if !didChooseInitialTab {
                 didChooseInitialTab = true
@@ -99,7 +111,7 @@ private struct StudioContent: View {
         .sheet(item: $shareItem) { item in ShareSheet(items: [item.url]) }
         .fullScreenCover(isPresented: $showPlayer) {
             PlayerView(projectID: project.id, html: html ?? "",
-                       contentKey: project.currentVersionID?.uuidString ?? "")
+                       contentKey: loaded?.versionID.uuidString ?? "")
         }
         .alert("Renommer l'application", isPresented: $showRename) {
             TextField("Nom", text: $renameText)
@@ -226,10 +238,10 @@ private struct StudioContent: View {
 
     @ViewBuilder
     private var previewLayer: some View {
-        if let html {
+        if let loaded {
             AppWebView(projectID: project.id,
-                       html: html,
-                       contentKey: project.currentVersionID?.uuidString ?? "",
+                       html: loaded.html,
+                       contentKey: loaded.versionID.uuidString,
                        reloadToken: reloadToken,
                        onError: { message in
                            if !jsErrors.contains(message), jsErrors.count < 8 { jsErrors.append(message) }
