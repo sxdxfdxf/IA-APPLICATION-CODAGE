@@ -150,6 +150,12 @@ private struct StudioContent: View {
             .accessibilityLabel("Lancer en plein écran")
 
             Menu {
+                Button {
+                    jsErrors = []
+                    reloadToken += 1
+                    tab = .preview
+                } label: { Label("Relancer l'application", systemImage: "arrow.clockwise") }
+                .disabled(html == nil)
                 Button { showVersions = true } label: {
                     Label("Versions (\(project.versions.count))", systemImage: "clock.arrow.circlepath")
                 }
@@ -203,8 +209,8 @@ private struct StudioContent: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
             }
-            .defaultScrollAnchor(.bottom)
             .scrollDismissesKeyboard(.interactively)
+            .onAppear { proxy.scrollTo("bottom", anchor: .bottom) }
             .onChange(of: project.messages.count) { _, _ in
                 withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("bottom", anchor: .bottom) }
             }
@@ -248,22 +254,6 @@ private struct StudioContent: View {
                        })
                 .overlay(alignment: .top) {
                     if !jsErrors.isEmpty, tab == .preview { errorBanner }
-                }
-                .overlay(alignment: .bottomTrailing) {
-                    if tab == .preview {
-                        Button {
-                            jsErrors = []
-                            reloadToken += 1
-                        } label: {
-                            Image(systemName: "arrow.clockwise")
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(.primary)
-                                .frame(width: 38, height: 38)
-                                .background(.regularMaterial, in: Circle())
-                        }
-                        .padding(12)
-                        .accessibilityLabel("Relancer l'application")
-                    }
                 }
         } else if tab == .preview {
             VStack(spacing: 14) {

@@ -37,6 +37,7 @@ struct AttachmentPicker: View {
                 .frame(width: 40, height: 40)
                 .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityLabel("Joindre une image")
         .onChange(of: selection) { _, item in
             guard let item else { return }

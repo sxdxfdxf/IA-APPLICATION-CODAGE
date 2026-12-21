@@ -89,6 +89,7 @@ struct HomeView: View {
                     .frame(width: 44, height: 44)
                     .background(Theme.card, in: Circle())
             }
+            .buttonStyle(.plain)
             .accessibilityIdentifier("settingsButton")
             .accessibilityLabel("Réglages")
         }
@@ -159,6 +160,7 @@ struct HomeView: View {
                             .frame(height: 42)
                             .background(Theme.card, in: Capsule())
                         }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, 20)

@@ -25,8 +25,16 @@ jobs:
 
       - name: Generate Xcode project
         run: |
-          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
-          xcodegen generate
+          # The prebuilt release is much faster than building XcodeGen with Homebrew.
+          if curl -fsSL -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip \
+            && unzip -q xcodegen.zip -d "$RUNNER_TEMP" && "$RUNNER_TEMP/xcodegen/bin/xcodegen" --version; then
+            XCODEGEN="$RUNNER_TEMP/xcodegen/bin/xcodegen"
+          else
+            brew install xcodegen
+            XCODEGEN=xcodegen
+          fi
+          rm -f xcodegen.zip
+          "$XCODEGEN" generate
 
       - name: Core tests
         run: |
