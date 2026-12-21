@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Focus</title>
+<meta name="app-emoji" content="🍅">
+<meta name="theme-color" content="#FF6B35">
+<meta name="description" content="Un minuteur de concentration avec sessions, pauses et liste de tâches.">
+<style>
+  :root {
+    --accent: #FF6B35;
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --text: #1C1A22;
+    --muted: #8A8594;
+    --line: rgba(28, 26, 34, 0.08);
+    --track: rgba(28, 26, 34, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F0E13;
+      --card: #1B1922;
+      --text: #F4F1FA;
+      --muted: #8F8A9C;
+      --line: rgba(255, 255, 255, 0.08);
+      --track: rgba(255, 255, 255, 0.09);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-user-select: none;
+    user-select: none;
+    overscroll-behavior: none;
+  }
+  .app {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 20px);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; padding-right: 44px; }
+  h1 { font-size: 30px; letter-spacing: -0.6px; margin: 0; font-weight: 800; }
+  .today { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .today b { color: var(--accent); }
+
+  .modes { display: flex; gap: 8px; margin: 20px 0 6px; background: var(--track); padding: 4px; border-radius: 14px; }
+  .mode {
+    flex: 1; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 14px; font-weight: 650; padding: 10px 6px; border-radius: 11px;
+    transition: background .25s, color .25s, transform .15s; min-height: 44px;
+  }
+  .mode.active { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+  .mode:active { transform: scale(0.96); }
+
+  .dial { position: relative; width: min(74vw, 300px); aspect-ratio: 1; margin: 22px auto 10px; }
+  .dial svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+  .dial circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+  .dial .track { stroke: var(--track); }
+  .dial .progress { stroke: var(--accent); transition: stroke-dashoffset .6s cubic-bezier(.3, .7, .2, 1), stroke .3s; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 40%, transparent)); }
+  .dial .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .time { font-size: clamp(54px, 17vw, 72px); font-weight: 750; letter-spacing: -2px; font-variant-numeric: tabular-nums; line-height: 1; }
+  .label { margin-top: 8px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .running .time { animation: breathe 2s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .82; } }
+
+  .controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 12px 0 22px; }
+  .primary {
+    border: 0; min-width: 168px; height: 58px; border-radius: 29px; font: inherit; font-size: 18px; font-weight: 700;
+    color: #fff; background: var(--accent);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 38%, transparent);
+    transition: transform .15s, box-shadow .2s;
+  }
+  .primary:active { transform: scale(0.95); }
+  .ghost {
+    width: 52px; height: 52px; border-radius: 26px; border: 0; background: var(--track); color: var(--text);
+    font-size: 20px; display: grid; place-items: center; transition: transform .15s;
+  }
+  .ghost:active { transform: scale(0.9) rotate(-40deg); }
+
+  .card { background: var(--card); border-radius: 22px; padding: 16px; box-shadow: 0 1px 0 var(--line), 0 12px 30px rgba(0, 0, 0, 0.04); }
+  .card h2 { margin: 2px 4px 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); font-weight: 700; }
+  .add { display: flex; gap: 8px; margin-bottom: 6px; }
+  .add input {
+    flex: 1; min-width: 0; height: 46px; border-radius: 13px; border: 1.5px solid var(--line); background: transparent; color: var(--text);
+    font: inherit; font-size: 16px; padding: 0 14px; outline: none; -webkit-user-select: text; user-select: text;
+    transition: border-color .2s;
+  }
+  .add input:focus { border-color: var(--accent); }
+  .add button { width: 46px; height: 46px; border-radius: 13px; border: 0; background: var(--accent); color: #fff; font-size: 24px; font-weight: 500; transition: transform .15s; }
+  .add button:active { transform: scale(0.9); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line);
+    animation: slide .3s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes slide { from { opacity: 0; transform: translateY(8px); } }
+  .check {
+    width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid var(--muted); background: transparent; color: #fff;
+    display: grid; place-items: center; font-size: 14px; transition: background .2s, border-color .2s, transform .2s; padding: 0;
+  }
+  li.done .check { background: var(--accent); border-color: var(--accent); transform: scale(1.06); }
+  li .text { flex: 1; font-size: 16px; transition: color .2s; overflow-wrap: anywhere; }
+  li.done .text { color: var(--muted); text-decoration: line-through; }
+  .del { border: 0; background: transparent; color: var(--muted); font-size: 20px; width: 44px; height: 44px; margin: -10px -8px -10px 0; }
+  .empty { text-align: center; color: var(--muted); font-size: 15px; padding: 18px 8px 10px; line-height: 1.4; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); transform: translate(-50%, 30px); opacity: 0;
+    background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 16px; font-weight: 650; font-size: 15px;
+    transition: transform .35s cubic-bezier(.2, .9, .2, 1), opacity .25s; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <h1>Focus</h1>
+    <div class="today"><b id="count">0</b> session<span id="plural"></span> aujourd'hui</div>
+  </header>
+
+  <div class="modes" id="modes">
+    <button class="mode" data-mode="focus">Focus</button>
+    <button class="mode" data-mode="short">Pause</button>
+    <button class="mode" data-mode="long">Longue pause</button>
+  </div>
+
+  <div class="dial">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="track" cx="60" cy="60" r="52"></circle>
+      <circle class="progress" id="ring" cx="60" cy="60" r="52"></circle>
+    </svg>
+    <div class="center">
+      <div class="time" id="time">25:00</div>
+      <div class="label" id="label">Prêt à te concentrer</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ghost" id="reset" aria-label="Réinitialiser">↺</button>
+    <button class="primary" id="toggle">Démarrer</button>
+    <button class="ghost" id="skip" aria-label="Passer">⏭</button>
+  </div>
+
+  <section class="card">
+    <h2>Tâches du jour</h2>
+    <form class="add" id="form">
+      <input id="input" type="text" placeholder="Ajouter une tâche…" autocomplete="off" enterkeyhint="done" maxlength="80">
+      <button type="submit" aria-label="Ajouter">+</button>
+    </form>
+    <ul id="list"></ul>
+    <div class="empty" id="empty">Aucune tâche pour l'instant.<br>Note ce sur quoi tu veux avancer.</div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var MODES = {
+    focus: { minutes: 25, label: 'Concentration', idle: 'Prêt à te concentrer' },
+    short: { minutes: 5, label: 'Petite pause', idle: 'Une courte pause' },
+    long: { minutes: 15, label: 'Longue pause', idle: 'Une vraie pause' }
+  };
+  var KEY = 'focus.state.v1';
+  var CIRCUMFERENCE = 2 * Math.PI * 52;
+  var $ = function (id) { return document.getElementById(id); };
+  var ring = $('ring');
+  ring.style.strokeDasharray = CIRCUMFERENCE;
+
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function haptic(style) { if (window.Atelier && window.Atelier.haptic) { window.Atelier.haptic(style); } }
+
+  function load() {
+    var fallback = { mode: 'focus', tasks: [], sessions: {}, cycle: 0 };
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY));
+      if (!saved || typeof saved !== 'object') { return seed(fallback); }
+      return {
+        mode: MODES[saved.mode] ? saved.mode : 'focus',
+        tasks: Array.isArray(saved.tasks) ? saved.tasks : [],
+        sessions: saved.sessions && typeof saved.sessions === 'object' ? saved.sessions : {},
+        cycle: Number(saved.cycle) || 0
+      };
+    } catch (error) { return seed(fallback); }
+  }
+  function seed(state) {
+    state.tasks = [
+      { id: 1, text: 'Relire mes notes', done: true },
+      { id: 2, text: 'Avancer sur le projet principal', done: false }
+    ];
+    return state;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (error) {} }
+
+  var state = load();
+  var remaining = MODES[state.mode].minutes * 60;
+  var endAt = null;
+  var timer = null;
+
+  function format(seconds) {
+    var m = Math.floor(seconds / 60), s = seconds % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function render() {
+    var total = MODES[state.mode].minutes * 60;
+    $('time').textContent = format(remaining);
+    ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - remaining / total);
+    $('label').textContent = timer ? MODES[state.mode].label : (remaining < total ? 'En pause' : MODES[state.mode].idle);
+    $('toggle').textContent = timer ? 'Pause' : (remaining < total ? 'Reprendre' : 'Démarrer');
+    $('app').classList.toggle('running', !!timer);
+    Array.prototype.forEach.call(document.querySelectorAll('.mode'), function (button) {
+      button.classList.toggle('active', button.dataset.mode === state.mode);
+    });
+    var count = state.sessions[today()] || 0;
+    $('count').textContent = count;
+    $('plural').textContent = count > 1 ? 's' : '';
+    document.title = timer ? format(remaining) + ' · Focus' : 'Focus';
+  }
+
+  function renderTasks() {
+    var list = $('list');
+    list.innerHTML = '';
+    state.tasks.forEach(function (task) {
+      var item = document.createElement('li');
+      if (task.done) { item.className = 'done'; }
+      var check = document.createElement('button');
+      check.className = 'check';
+      check.textContent = task.done ? '✓' : '';
+      check.setAttribute('aria-label', 'Terminer');
+      check.onclick = function () { task.done = !task.done; haptic(task.done ? 'success' : 'light'); save(); renderTasks(); };
+      var text = document.createElement('span');
+      text.className = 'text';
+      text.textContent = task.text;
+      var del = document.createElement('button');
+      del.className = 'del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', 'Supprimer');
+      del.onclick = function () {
+        state.tasks = state.tasks.filter(function (other) { return other.id !== task.id; });
+        haptic('light'); save(); renderTasks();
+      };
+      item.appendChild(check); item.appendChild(text); item.appendChild(del);
+      list.appendChild(item);
+    });
+    $('empty').style.display = state.tasks.length ? 'none' : 'block';
+  }
+
+  function toast(message) {
+    var element = $('toast');
+    element.textContent = message;
+    element.classList.add('show');
+    clearTimeout(toast.timeout);
+    toast.timeout = setTimeout(function () { element.classList.remove('show'); }, 2400);
+  }
+
+  function stop() { clearInterval(timer); timer = null; endAt = null; }
+
+  function setMode(mode, silent) {
+    stop();
+    state.mode = mode;
+    remaining = MODES[mode].minutes * 60;
+    save(); render();
+    if (!silent) { haptic('selection'); }
+  }
+
+  function finish() {
+    stop();
+    haptic('success');
+    if (state.mode === 'focus') {
+      state.sessions[today()] = (state.sessions[today()] || 0) + 1;
+      state.cycle += 1;
+      toast('Session terminée, bravo !');
+      setMode(state.cycle % 4 === 0 ? 'long' : 'short', true);
+    } else {
+      toast('Pause terminée, on y retourne');
+      setMode('focus', true);
+    }
+  }
+
+  function tick() {
+    remaining = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    if (remaining <= 0) { finish(); } else { render(); }
+  }
+
+  $('toggle').onclick = function () {
+    if (timer) { stop(); haptic('light'); }
+    else { endAt = Date.now() + remaining * 1000; timer = setInterval(tick, 250); haptic('medium'); }
+    render();
+  };
+  $('reset').onclick = function () { setMode(state.mode); };
+  $('skip').onclick = function () { finish(); };
+  $('modes').onclick = function (event) {
+    var button = event.target.closest('.mode');
+    if (button) { setMode(button.dataset.mode); }
+  };
+  $('form').onsubmit = function (event) {
+    event.preventDefault();
+    var value = $('input').value.trim();
+    if (!value) { return; }
+    state.tasks.push({ id: Date.now(), text: value, done: false });
+    $('input').value = '';
+    haptic('light'); save(); renderTasks();
+  };
+  document.addEventListener('visibilitychange', function () { if (timer && !document.hidden) { tick(); } });
+
+  render();
+  renderTasks();
+})();
+</script>
+</body>
+</html>

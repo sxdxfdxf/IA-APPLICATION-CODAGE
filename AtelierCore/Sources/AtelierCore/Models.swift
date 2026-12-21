@@ -58,6 +58,8 @@ struct AppVersion: Codable, Identifiable, Equatable {
 struct AppProject: Codable, Identifiable, Equatable {
     var id: UUID = UUID()
     var name: String
+    /// True once the user renamed the app; the generated title no longer replaces it.
+    var hasCustomName: Bool = false
     var emoji: String = "✨"
     var colorHex: String = "#FF6B35"
     var summary: String = ""
