@@ -1,0 +1,150 @@
+    t =    83.83s     Wait for com.atelieria.app to idle
+    t =    83.84s     Find the "settingsDone" Button
+    t =    86.08s     Check for interrupting elements affecting "settingsDone" Button
+    t =    87.06s     Synthesize event
+    t =    88.16s     Wait for com.atelieria.app to idle
+    t =    88.35s Tap "homePrompt" Any
+    t =    88.35s     Wait for com.atelieria.app to idle
+    t =    89.03s     Find the "homePrompt" Any
+    t =    92.04s     Check for interrupting elements affecting "homePrompt" TextField
+    t =    92.99s     Synthesize event
+    t =    93.70s     Wait for com.atelieria.app to idle
+    t =   101.96s Type 'Un minuteur de con...' into "homePrompt" TextField
+    t =   101.96s     Wait for com.atelieria.app to idle
+    t =   104.63s     Find the "homePrompt" TextField
+    t =   135.66s         Find the "homePrompt" TextField (retry 1)
+    t =   153.47s     Check for interrupting elements affecting "homePrompt" TextField
+    t =   156.21s     Synthesize event
+    t =   157.33s     Wait for com.atelieria.app to idle
+    t =   161.15s Added attachment named '03-demande'
+    t =   161.15s Tap "sendButton" Button
+    t =   161.15s     Wait for com.atelieria.app to idle
+    t =   161.18s     Find the "sendButton" Button
+    t =   170.35s     Check for interrupting elements affecting "sendButton" Button
+    t =   171.29s     Synthesize event
+    t =   171.84s     Wait for com.atelieria.app to idle
+    t =   178.72s Waiting 15.0s for SegmentedControl (First Match) to exist
+    t =   179.76s     Checking `Expect predicate `existsNoRetry == 1` for object SegmentedControl (First Match)`
+    t =   179.76s         Checking existence of `SegmentedControl (First Match)`
+    t =   182.66s Added attachment named '04-creation'
+    t =   182.66s Waiting 60.0s for WebView (First Match) to exist
+    t =   183.69s     Checking `Expect predicate `existsNoRetry == 1` for object WebView (First Match)`
+    t =   183.70s         Checking existence of `WebView (First Match)`
+    t =   186.74s Waiting 30.0s for "Focus" StaticText to exist
+    t =   187.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Focus" StaticText`
+    t =   187.76s         Checking existence of `"Focus" StaticText`
+    t =   190.01s         Capturing element debug description
+    t =   190.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Focus" StaticText`
+    t =   190.75s         Checking existence of `"Focus" StaticText`
+    t =   192.59s Waiting 10.0s for "Focus" NavigationBar to exist
+    t =   193.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Focus" NavigationBar`
+    t =   193.67s         Checking existence of `"Focus" NavigationBar`
+    t =   197.00s Added attachment named '05-apercu'
+    t =   197.00s Tap "Discussion" Button
+    t =   197.01s     Wait for com.atelieria.app to idle
+    t =   197.02s     Find the "Discussion" Button
+    t =   197.58s     Check for interrupting elements affecting "Discussion" Button
+    t =   197.96s     Synthesize event
+    t =   198.44s     Wait for com.atelieria.app to idle
+    t =   198.64s Waiting 10.0s for "versionChip" Button to exist
+    t =   199.66s     Checking `Expect predicate `existsNoRetry == 1` for object "versionChip" Button`
+    t =   199.66s         Checking existence of `"versionChip" Button`
+    t =   200.62s Added attachment named '06-discussion'
+    t =   200.63s Tap "Code" Button
+    t =   200.63s     Wait for com.atelieria.app to idle
+    t =   200.64s     Find the "Code" Button
+    t =   201.36s     Check for interrupting elements affecting "Code" Button
+    t =   201.69s     Synthesize event
+    t =   202.10s     Wait for com.atelieria.app to idle
+    t =   202.38s Waiting 10.0s for TextView (First Match) to exist
+    t =   203.41s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =   203.41s         Checking existence of `TextView (First Match)`
+    t =   204.58s Added attachment named '07-code'
+    t =   204.58s Tap "Discussion" Button
+    t =   204.58s     Wait for com.atelieria.app to idle
+    t =   204.60s     Find the "Discussion" Button
+    t =   205.28s     Check for interrupting elements affecting "Discussion" Button
+    t =   207.41s     Synthesize event
+    t =   207.96s     Wait for com.atelieria.app to idle
+    t =   208.12s Waiting 10.0s for "studioPrompt" Any to exist
+    t =   209.18s     Checking `Expect predicate `existsNoRetry == 1` for object "studioPrompt" Any`
+    t =   209.18s         Checking existence of `"studioPrompt" Any`
+    t =   209.85s Tap "studioPrompt" Any
+    t =   209.85s     Wait for com.atelieria.app to idle
+    t =   209.87s     Find the "studioPrompt" Any
+    t =   210.90s     Check for interrupting elements affecting "studioPrompt" TextField
+    t =   211.73s     Synthesize event
+    t =   212.11s     Wait for com.atelieria.app to idle
+    t =   213.32s Type 'Change la couleur ...' into "studioPrompt" TextField
+    t =   213.32s     Wait for com.atelieria.app to idle
+    t =   213.95s     Find the "studioPrompt" TextField
+    t =   220.79s     Check for interrupting elements affecting "studioPrompt" TextField
+    t =   221.86s     Synthesize event
+    t =   222.75s     Wait for com.atelieria.app to idle
+    t =   223.79s Tap "sendButton" Button
+    t =   223.79s     Wait for com.atelieria.app to idle
+    t =   223.82s     Find the "sendButton" Button
+    t =   230.15s     Check for interrupting elements affecting "sendButton" Button
+    t =   230.99s     Synthesize event
+    t =   231.48s     Wait for com.atelieria.app to idle
+    t =   238.23s Waiting 60.0s for WebView (First Match) to exist
+    t =   239.27s     Checking `Expect predicate `existsNoRetry == 1` for object WebView (First Match)`
+    t =   239.28s         Checking existence of `WebView (First Match)`
+    t =   240.17s Added attachment named '08-modification'
+    t =   240.18s Tap "Discussion" Button
+    t =   240.18s     Wait for com.atelieria.app to idle
+    t =   240.19s     Find the "Discussion" Button
+    t =   240.52s     Check for interrupting elements affecting "Discussion" Button
+    t =   240.87s     Synthesize event
+    t =   241.23s     Wait for com.atelieria.app to idle
+    t =   241.50s Waiting 10.0s for "Version 2" StaticText to exist
+    t =   242.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Version 2" StaticText`
+    t =   242.53s         Checking existence of `"Version 2" StaticText`
+    t =   243.36s Added attachment named '08b-discussion-v2'
+    t =   243.36s Tap "playButton" Button
+    t =   243.36s     Wait for com.atelieria.app to idle
+    t =   243.37s     Find the "playButton" Button
+    t =   243.82s     Check for interrupting elements affecting "playButton" Button
+    t =   244.09s     Synthesize event
+    t =   244.57s     Wait for com.atelieria.app to idle
+    t =   244.98s Waiting 15.0s for "closePlayer" Button to exist
+    t =   245.99s     Checking `Expect predicate `existsNoRetry == 1` for object "closePlayer" Button`
+    t =   245.99s         Checking existence of `"closePlayer" Button`
+    t =   249.25s Added attachment named '09-plein-ecran'
+    t =   249.25s Tap "closePlayer" Button
+    t =   249.25s     Wait for com.atelieria.app to idle
+    t =   249.27s     Find the "closePlayer" Button
+    t =   251.78s     Check for interrupting elements affecting "closePlayer" Button
+    t =   253.56s     Synthesize event
+    t =   254.34s     Wait for com.atelieria.app to idle
+    t =   254.72s Tap Button (Element at index 0)
+    t =   254.72s     Wait for com.atelieria.app to idle
+    t =   254.79s     Find the Button (Element at index 0)
+    t =   255.41s     Check for interrupting elements affecting "BackButton" Button
+    t =   255.83s     Synthesize event
+    t =   256.29s     Wait for com.atelieria.app to idle
+    t =   257.05s Waiting 10.0s for "Mes applications" StaticText to exist
+    t =   258.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Mes applications" StaticText`
+    t =   258.13s         Checking existence of `"Mes applications" StaticText`
+    t =   258.33s Waiting 10.0s for "Focus" StaticText to exist
+    t =   259.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Focus" StaticText`
+    t =   259.35s         Checking existence of `"Focus" StaticText`
+    t =   260.24s Added attachment named '10-bibliotheque'
+    t =   260.25s Tear Down
+Test Case '-[AtelierIAUITests.AtelierUITests testCreateEditAndRunAnApp]' passed (271.465 seconds).
+Test Suite 'AtelierUITests' passed at 2026-12-21 16:00:32.365.
+	 Executed 1 test, with 0 failures (0 unexpected) in 271.465 (271.467) seconds
+Test Suite 'AtelierIAUITests.xctest' passed at 2026-12-21 16:00:32.366.
+	 Executed 1 test, with 0 failures (0 unexpected) in 271.465 (271.469) seconds
+Test Suite 'All tests' passed at 2026-12-21 16:00:32.367.
+	 Executed 1 test, with 0 failures (0 unexpected) in 271.465 (271.472) seconds
+2026-12-21 16:00:34.641 xcodebuild[4211:15870] [MT] IDETestOperationsObserverDebug: 545.630 elapsed -- Testing started completed.
+2026-12-21 16:00:34.642 xcodebuild[4211:15870] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 16:00:34.642 xcodebuild[4211:15870] [MT] IDETestOperationsObserverDebug: 545.630 sec, +545.630 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/IA-APPLICATION-CODAGE/IA-APPLICATION-CODAGE/build/sim/Logs/Test/Test-AtelierIA-2026.12.21_15-50-24-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

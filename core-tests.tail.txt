@@ -1,0 +1,106 @@
+Building for debugging...
+[0/7] /Users/runner/work/IA-APPLICATION-CODAGE/IA-APPLICATION-CODAGE/AtelierCore/.build/x86_64-apple-macosx/debug/AtelierCorePackageTests.derived/runner.swift
+[0/7] Write sources
+[4/7] Write swift-version--79AA4F9932D1E87A.txt
+[6/15] Emitting module AtelierCore
+[7/17] Compiling AtelierCore Prompts.swift
+[8/17] Compiling AtelierCore RequestBuilder.swift
+[9/17] Compiling AtelierCore DemoScript.swift
+[10/17] Compiling AtelierCore EditApplier.swift
+[11/17] Compiling AtelierCore HTMLMeta.swift
+[12/17] Compiling AtelierCore Ideas.swift
+[13/17] Compiling AtelierCore Models.swift
+[14/17] Compiling AtelierCore ResponseParser.swift
+[15/17] Compiling AtelierCore StreamDecoding.swift
+[16/19] Compiling AtelierCoreTests AtelierCoreTests.swift
+[17/19] Emitting module AtelierCoreTests
+[18/21] Emitting module AtelierCorePackageTests
+[19/21] Compiling AtelierCorePackageTests runner.swift
+[19/21] Write Objects.LinkFileList
+[20/21] Linking AtelierCorePackageTests
+Build complete! (81.08s)
+Test Suite 'All tests' started at 2026-12-21 15:48:52.743.
+Test Suite 'AtelierCorePackageTests.xctest' started at 2026-12-21 15:48:52.746.
+Test Suite 'ConversationBuilderTests' started at 2026-12-21 15:48:52.746.
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testHistoryIsAlternatingAndCarriesCurrentApp]' started.
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testHistoryIsAlternatingAndCarriesCurrentApp]' passed (0.004 seconds).
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testHistoryIsBounded]' started.
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testHistoryIsBounded]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testNewAppConversation]' started.
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testNewAppConversation]' passed (0.000 seconds).
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testSystemPromptMentionsContract]' started.
+Test Case '-[AtelierCoreTests.ConversationBuilderTests testSystemPromptMentionsContract]' passed (0.001 seconds).
+Test Suite 'ConversationBuilderTests' passed at 2026-12-21 15:48:52.752.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'DemoFlowTests' started at 2026-12-21 15:48:52.752.
+Test Case '-[AtelierCoreTests.DemoFlowTests testCreateThenEditThenRepair]' started.
+Test Case '-[AtelierCoreTests.DemoFlowTests testCreateThenEditThenRepair]' passed (0.411 seconds).
+Test Suite 'DemoFlowTests' passed at 2026-12-21 15:48:53.164.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.411 (0.412) seconds
+Test Suite 'EditApplierTests' started at 2026-12-21 15:48:53.164.
+Test Case '-[AtelierCoreTests.EditApplierTests testExact]' started.
+Test Case '-[AtelierCoreTests.EditApplierTests testExact]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.EditApplierTests testFuzzyDeleteRemovesLines]' started.
+Test Case '-[AtelierCoreTests.EditApplierTests testFuzzyDeleteRemovesLines]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.EditApplierTests testIndentationInsensitiveKeepsIndent]' started.
+Test Case '-[AtelierCoreTests.EditApplierTests testIndentationInsensitiveKeepsIndent]' passed (0.000 seconds).
+Test Case '-[AtelierCoreTests.EditApplierTests testSequentialDeleteAndFailure]' started.
+Test Case '-[AtelierCoreTests.EditApplierTests testSequentialDeleteAndFailure]' passed (0.000 seconds).
+Test Suite 'EditApplierTests' passed at 2026-12-21 15:48:53.166.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HTMLMetaTests' started at 2026-12-21 15:48:53.167.
+Test Case '-[AtelierCoreTests.HTMLMetaTests testExtract]' started.
+Test Case '-[AtelierCoreTests.HTMLMetaTests testExtract]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.HTMLMetaTests testMissingAndInvalid]' started.
+Test Case '-[AtelierCoreTests.HTMLMetaTests testMissingAndInvalid]' passed (0.001 seconds).
+Test Suite 'HTMLMetaTests' passed at 2026-12-21 15:48:53.168.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'RequestBuilderTests' started at 2026-12-21 15:48:53.168.
+Test Case '-[AtelierCoreTests.RequestBuilderTests testAnthropicFullRequest]' started.
+Test Case '-[AtelierCoreTests.RequestBuilderTests testAnthropicFullRequest]' passed (0.006 seconds).
+Test Case '-[AtelierCoreTests.RequestBuilderTests testAnthropicMinimalAndCustomModel]' started.
+Test Case '-[AtelierCoreTests.RequestBuilderTests testAnthropicMinimalAndCustomModel]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.RequestBuilderTests testOpenAIRequest]' started.
+Test Case '-[AtelierCoreTests.RequestBuilderTests testOpenAIRequest]' passed (0.001 seconds).
+Test Suite 'RequestBuilderTests' passed at 2026-12-21 15:48:53.177.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'ResponseParserTests' started at 2026-12-21 15:48:53.177.
+Test Case '-[AtelierCoreTests.ResponseParserTests testCompleteDocument]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testCompleteDocument]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testCRLF]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testCRLF]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testEdits]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testEdits]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testFenceLineInsideDocumentIsKept]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testFenceLineInsideDocumentIsKept]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testPartialAndUnfencedEdits]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testPartialAndUnfencedEdits]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testPlainAnswerAndSnippet]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testPlainAnswerAndSnippet]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testStreamingPrefixesNeverCrashAndConverge]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testStreamingPrefixesNeverCrashAndConverge]' passed (0.024 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testTruncatedDocument]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testTruncatedDocument]' passed (0.000 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testUnfencedDocument]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testUnfencedDocument]' passed (0.000 seconds).
+Test Case '-[AtelierCoreTests.ResponseParserTests testUnlabelledFenceWithDocument]' started.
+Test Case '-[AtelierCoreTests.ResponseParserTests testUnlabelledFenceWithDocument]' passed (0.000 seconds).
+Test Suite 'ResponseParserTests' passed at 2026-12-21 15:48:53.208.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.030 (0.031) seconds
+Test Suite 'StreamDecodingTests' started at 2026-12-21 15:48:53.208.
+Test Case '-[AtelierCoreTests.StreamDecodingTests testAnthropicStream]' started.
+Test Case '-[AtelierCoreTests.StreamDecodingTests testAnthropicStream]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.StreamDecodingTests testOpenAIStream]' started.
+Test Case '-[AtelierCoreTests.StreamDecodingTests testOpenAIStream]' passed (0.001 seconds).
+Test Case '-[AtelierCoreTests.StreamDecodingTests testSSEPayload]' started.
+Test Case '-[AtelierCoreTests.StreamDecodingTests testSSEPayload]' passed (0.000 seconds).
+Test Suite 'StreamDecodingTests' passed at 2026-12-21 15:48:53.210.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'AtelierCorePackageTests.xctest' passed at 2026-12-21 15:48:53.210.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.460 (0.464) seconds
+Test Suite 'All tests' passed at 2026-12-21 15:48:53.210.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.460 (0.467) seconds
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: x86_64-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
