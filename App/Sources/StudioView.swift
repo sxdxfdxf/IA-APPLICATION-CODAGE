@@ -582,7 +582,7 @@ enum MessageFormatter {
                 return title.isEmpty ? "" : "**\(title)**"
             }
             if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") {
-                return "•  " + trimmed.dropFirst(2)
+                return "•  " + String(trimmed.dropFirst(2))
             }
             return line
         }.joined(separator: "\n")

@@ -25,8 +25,9 @@ final class AtelierUITests: XCTestCase {
         app.launch()
 
         // Home
-        let prompt = app.textFields["homePrompt"].exists ? app.textFields["homePrompt"] : app.textViews["homePrompt"]
+        let prompt = app.descendants(matching: .any).matching(identifier: "homePrompt").firstMatch
         XCTAssertTrue(prompt.waitForExistence(timeout: 30))
+        let tabs = app.segmentedControls.firstMatch
         XCTAssertTrue(app.staticTexts["Atelier IA"].exists)
         snap("01-accueil")
 
@@ -43,7 +44,7 @@ final class AtelierUITests: XCTestCase {
         app.buttons["sendButton"].firstMatch.tap()
 
         // The studio opens and the build is streamed.
-        XCTAssertTrue(app.segmentedControls["studioTabs"].waitForExistence(timeout: 15))
+        XCTAssertTrue(tabs.waitForExistence(timeout: 15))
         snap("04-creation")
 
         // When the app is delivered the studio switches to the preview.
@@ -54,25 +55,29 @@ final class AtelierUITests: XCTestCase {
         snap("05-apercu")
 
         // Conversation
-        app.segmentedControls["studioTabs"].buttons["Discussion"].tap()
+        tabs.buttons["Discussion"].tap()
         XCTAssertTrue(app.buttons["versionChip"].waitForExistence(timeout: 10))
         snap("06-discussion")
 
         // Code
-        app.segmentedControls["studioTabs"].buttons["Code"].tap()
+        tabs.buttons["Code"].tap()
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 10))
         snap("07-code")
 
         // Ask for a change: the demo provider answers with a targeted edit.
-        app.segmentedControls["studioTabs"].buttons["Discussion"].tap()
-        let studioPrompt = app.textFields["studioPrompt"].exists ? app.textFields["studioPrompt"] : app.textViews["studioPrompt"]
+        tabs.buttons["Discussion"].tap()
+        let studioPrompt = app.descendants(matching: .any).matching(identifier: "studioPrompt").firstMatch
         XCTAssertTrue(studioPrompt.waitForExistence(timeout: 10))
         studioPrompt.tap()
         studioPrompt.typeText("Change la couleur principale")
         app.buttons["sendButton"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Version 2"].waitForExistence(timeout: 60))
+        // The new version is delivered and the studio returns to the preview.
+        XCTAssertTrue(webView.waitForExistence(timeout: 60))
         sleep(2)
         snap("08-modification")
+        tabs.buttons["Discussion"].tap()
+        XCTAssertTrue(app.staticTexts["Version 2"].waitForExistence(timeout: 10))
+        snap("08b-discussion-v2")
 
         // Full screen player
         app.buttons["playButton"].tap()

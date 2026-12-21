@@ -122,6 +122,7 @@ struct AppWebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {}
     }
 
+    @MainActor
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
         let schemeHandler = SchemeHandler()
         var loadedSignature = ""

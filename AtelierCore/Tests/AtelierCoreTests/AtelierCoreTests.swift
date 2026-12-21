@@ -367,3 +367,63 @@ final class ConversationBuilderTests: XCTestCase {
         XCTAssertFalse(Prompts.system.hasPrefix(" "))
     }
 }
+
+/// Runs the demo script through the same steps as the app's generation engine.
+final class DemoFlowTests: XCTestCase {
+    private func bundledDemoApp() throws -> String {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("App/Resources/DemoApp.html")
+        return try String(contentsOf: url, encoding: .utf8)
+    }
+
+    func testCreateThenEditThenRepair() throws {
+        let demo = try bundledDemoApp()
+
+        // 1. Creation: the streamed reply converges to the bundled document.
+        let first = ConversationBuilder.build(history: [], request: "Un minuteur", currentHTML: nil, versionNumber: nil)
+        let creation = DemoScript.reply(for: first.last!.text, demoHTML: demo)
+        var received = ""
+        var sawCode = false
+        for chunk in stride(from: 0, to: creation.count, by: 257) {
+            let start = creation.index(creation.startIndex, offsetBy: chunk)
+            let end = creation.index(start, offsetBy: 257, limitedBy: creation.endIndex) ?? creation.endIndex
+            received += creation[start..<end]
+            let live = ResponseParser.parse(received)
+            if live.isWritingCode { sawCode = true }
+            XCTAssertTrue(live.edits.isEmpty)
+        }
+        XCTAssertTrue(sawCode)
+        let created = ResponseParser.parse(received)
+        XCTAssertTrue(created.htmlIsComplete)
+        let v1 = try XCTUnwrap(created.html)
+        XCTAssertEqual(v1, demo.trimmingCharacters(in: .whitespacesAndNewlines) + "\n")
+        XCTAssertTrue(created.prose.hasPrefix("Mode démo"))
+        XCTAssertFalse(created.prose.contains("<!DOCTYPE"))
+
+        let meta = HTMLMeta.extract(from: v1)
+        XCTAssertEqual(meta.title, "Focus")
+        XCTAssertEqual(meta.emoji, "🍅")
+        XCTAssertEqual(meta.themeColor, "#FF6B35")
+        XCTAssertNotNil(meta.description)
+
+        // 2. Modification: a targeted edit that applies cleanly, several times in a row.
+        var current = v1
+        for expected in ["#3B82F6", "#10B981"] {
+            let wire = ConversationBuilder.build(history: [], request: "Change la couleur", currentHTML: current, versionNumber: 1)
+            let edit = ResponseParser.parse(DemoScript.reply(for: wire.last!.text, demoHTML: demo))
+            XCTAssertNil(edit.html)
+            XCTAssertEqual(edit.edits.count, 2)
+            let outcome = EditApplier.apply(edit.edits, to: current)
+            XCTAssertTrue(outcome.succeeded, "failed: \(outcome.failed)")
+            XCTAssertEqual(HTMLMeta.extract(from: outcome.html).themeColor, expected)
+            XCTAssertTrue(outcome.html.contains("--accent: \(expected);"))
+            XCTAssertEqual(outcome.html.components(separatedBy: "\n").count, current.components(separatedBy: "\n").count)
+            current = outcome.html
+        }
+
+        // 3. Repair: asked for the whole document, the script sends form A.
+        let repair = DemoScript.reply(for: "<application_actuelle>x</application_actuelle>\n" + Prompts.repair(failedCount: 1, totalCount: 2), demoHTML: demo)
+        XCTAssertTrue(ResponseParser.parse(repair).htmlIsComplete)
+    }
+}
